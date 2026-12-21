@@ -16,6 +16,7 @@
 //
 // usage: slices K [threads]
 // output: "FOUND" and a set with >= K points, or "NONE".
+#include <atomic>
 #include <algorithm>
 #include <cstdint>
 #include <cstdio>
@@ -112,7 +113,7 @@ int main(int argc, char **argv) {
     }
     printf("caps of C_0 with >= %d points: %zu, orbit representatives: %zu\n", smin, big.size(), reps.size());
     fflush(stdout);
-    bool found = false; mask witness = 0; long long tested = 0;
+    std::atomic<bool> found(false); mask witness = 0; long long tested = 0;
     for (mask A0 : reps) {
         int s0 = pc(A0);
         vector<mask> c1; for (mask S : caps[1]) if (pc(S) <= s0 && pc(S) >= K - 2 * s0) c1.push_back(S);
