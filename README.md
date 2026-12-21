@@ -88,7 +88,7 @@ make check        # no escribe nada bajo data/
 certificados de `data/reducible/` con `reducible/verify.py`, y corre `bfs` en los casos
 chicos publicados ($M(5,2) = 10$ con sus 88000 conjuntos, $M(3,3) = 9$).
 
-`make check-m7` (unos 3 minutos por caso, hasta 1.7 GB cada uno) repite las tres
+`make check-m7` (entre 2 y 8 minutos por caso según las opciones del compilador, hasta 1.7 GB cada uno) repite las tres
 corridas que prueban $M(7,2) \le 19$ y compara su salida con la guardada.
 
 Para OEIS, `make check` recalcula $r_k(N)$ para $N = 1,\dots,40$ y $k = 3,4,5,6$ (160 valores,

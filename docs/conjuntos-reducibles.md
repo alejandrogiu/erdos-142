@@ -98,7 +98,7 @@ código con la búsqueda. El conjunto (fila $x$, columna $y$):
 
 Los tres arranques terminan sin conjuntos en el nivel 16 (salidas en
 `data/reducible/logs/`), o sea que ningún conjunto reducible de 16 puntos puede
-extenderse a 20. Cada corrida tarda entre 1.5 y 2.5 minutos y usa hasta 1.7 GB.
+extenderse a 20. Cada corrida tarda entre 1.5 y 2.5 minutos compilada con `-march=native`, y varias veces más con el `-O2` solo del Makefile; usa hasta 1.7 GB. `make check-m7` las repitió con ese segundo binario y las salidas coinciden.
 
 ### Segunda comprobación, con otro método
 
