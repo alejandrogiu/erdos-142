@@ -31,7 +31,7 @@ $$M((\mathbb Z/9)^d) \le M_d^2 + (3^d - M_d)(M_d - 1), \qquad
 | 4 | $20/81 \approx 0.24691$ | $1559/6561 \approx 0.23762$ |
 
 Las cotas inferiores publicadas son $0.1658$ y $0.0918$: la brecha sigue siendo grande.
-No sabemos si $M(G_4) = 59$; solo probamos $\le 59$ (ver "Lo que no salió").
+No sabemos cuánto vale $M(G_4)$: está entre 55 y 59 (ver "Lo que no salió").
 
 ## El argumento de 2
 
@@ -134,10 +134,11 @@ orden 144 y 2880.
 
 ## Lo que no salió
 
-- No sabemos si $M(G_4) = 59$. No tenemos ningún conjunto reducible de 59 puntos
-  en $G_4$. Una búsqueda parcial con tamaños $(20, 20, 19)$ (un solo $u$ de los 80,
-  634 millones de ternas, con $A_2$ dentro de un cap máximo) no encontró ninguno, y la
-  cortamos: completa llevaría unas 20 horas y no cubriría todos los casos. Si fuera
+- **El valor exacto de $M(G_4)$.** Solo sabemos $55 \le M(G_4) \le 59$. La cota
+  inferior es el certificado `data/reducible/Z3x3xZ9_55.json` (búsqueda heurística por
+  recocido simulado, verificado con `verify.py`). Una búsqueda parcial de ternas de
+  tamaños $(20, 20, 19)$ (un solo $u$ de los 80, 634 millones de ternas, con $A_2$
+  dentro de un cap máximo) no encontró ninguna y la cortamos. Si fuera
   $M(G_4) \le 58$ la cota de $v_4$ bajaría un poco más.
 - $d = 5$ y $d = 6$ ($M_5 = 45$, $M_6 = 112$, también únicos según la literatura) darían
   $v_5 \le 10737/59049$ y $v_6 \le 81031/531441$ si la hipótesis vale, pero hay
