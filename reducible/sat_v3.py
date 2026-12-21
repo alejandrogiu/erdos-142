@@ -6,10 +6,10 @@ one, the CNF of ordgen.py (27 points, no symmetry breaking) plus unit clauses fi
 set on C_0 goes to Kissat, with redundant clauses saying that the other two cosets
 hold 9-point caps.  All 78 must be UNSATISFIABLE.
 
-usage: sat_v3.py base.cnf kissat outdir [jobs]
+usage: sat_v3.py base.cnf kissat tmpdir [jobs]
   base.cnf = output of `ordgen.py 3,3,9 27 base.cnf nosym`
 """
-import itertools, subprocess, sys, os
+import itertools, subprocess, sys, os, tempfile
 from concurrent.futures import ThreadPoolExecutor
 base, kissat, outdir = sys.argv[1:4]
 jobs = int(sys.argv[4]) if len(sys.argv) > 4 else 4
@@ -55,8 +55,8 @@ for k in (1, 2):
 body += "".join(" ".join(map(str, c)) + " 0\n" for c in extra); nc += len(extra)
 def run(k):
     S = reps[k]
-    f = os.path.join(outdir, f"class{k}.cnf")
-    with open(f, "w") as o:
+    fd, f = tempfile.mkstemp(dir=outdir, prefix=f"class{k}_", suffix=".cnf")
+    with os.fdopen(fd, "w") as o:
         o.write(f"p cnf {nv} {nc + 27}\n{body}")
         for p in C0: o.write(f"{(idx[p] + 1) if p in S else -(idx[p] + 1)} 0\n")
     r = subprocess.run([kissat, "-q", f], capture_output=True, text=True).stdout
