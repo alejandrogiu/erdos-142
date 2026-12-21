@@ -88,14 +88,20 @@ int main(int argc, char **argv) {
     // subgroup <g1,g2,...> (e.g. its exact M, computed by this program).  A coset of a
     // subgroup H is a translate of H, and translations preserve reducibility.
     int nargs = argc;
-    for (int i = 3; i < argc; i++) if (!strncmp(argv[i], "sub=", 4)) {
+    for (int i = 3; i < argc; i++) {
+        if (strncmp(argv[i], "sub=", 4)) {
+            if (nargs != argc) { fprintf(stderr, "start points must come before the sub= arguments\n"); return 2; }
+            continue;
+        }
         if (nargs == argc) nargs = i;
-        int cap = atoi(argv[i] + 4); char *q = strchr(argv[i], ':') + 1;
+        const char *colon = strchr(argv[i], ':');
+        if (!colon || strspn(colon + 1, "0123456789,/") != strlen(colon + 1)) { fprintf(stderr, "bad argument %s: expected sub=CAP:g1/g2/... with non-negative coordinates\n", argv[i]); return 2; }
+        int cap = atoi(argv[i] + 4); const char *q = colon + 1;
         vector<vector<int>> gens; vector<int> cur; int val = 0; bool have = false;
         for (;; q++) {
             if (*q >= '0' && *q <= '9') { val = val * 10 + (*q - '0'); have = true; continue; }
             if (have) { cur.push_back(val); val = 0; have = false; }
-            if (*q == '/' || *q == 0) { if ((int)cur.size() == d) gens.push_back(cur); cur.clear(); }
+            if (*q == '/' || *q == 0) { if ((int)cur.size() != d) { fprintf(stderr, "bad generator in %s: expected %d coordinates\n", argv[i], d); return 2; } gens.push_back(cur); cur.clear(); }
             if (*q == 0) break;
         }
         mask H = bit(0); bool grew = true;
