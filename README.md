@@ -60,8 +60,22 @@ así se va a titular.
 | `data/oeis/` | b-files y entradas de OEIS A003002–A003005 ($k=3,\dots,6$), bajados el 2026-12-21 | conocido |
 | `scripts/check_oeis.py` | recalcula $r_k(N)$ exacto para $N \le 40$, $k = 3,\dots,6$ y compara con OEIS | reproducción |
 | `docs/estado-del-arte.md` | cotas conocidas con fuentes | conocido |
+| `docs/conjuntos-reducibles.md` | $M(7,2) = 19$ y $v_2 \le 19/49$, con método, certificados y límites | nuevo hasta donde vimos; sin revisión externa |
+| `reducible/` | `bfs.cpp` (búsqueda exacta), `verify.py` (chequeo independiente de certificados), `cnf.py` (misma pregunta como SAT) | código |
+| `data/reducible/` | certificados (órdenes de remoción) y salidas de las corridas | datos |
 
-Nada de lo que hay en este PR es nuevo.
+## Resultados
+
+| Cantidad | Mejor valor publicado | Acá | Estado |
+| --- | --- | --- | --- |
+| $r_k(N)$, $N \le 40$, $k = 3..6$ | OEIS A003002–A003005 | coinciden los 160 | reproducción |
+| $M(5,2)$ (Elsholtz–Roth) | 10 | 10 | reproducción |
+| $M(7,2)$ | no publicado, hasta donde vimos | 19 | nuevo, sin revisión externa |
+| cota superior de $v_2$ (Elsholtz–Roth, problema abierto 4) | $2/5$ | $19/49 \approx 0.3878$ | nuevo, sin revisión externa |
+
+$v_2$ es el mayor área de un conjunto reducible del toro bidimensional; su mejor cota
+inferior publicada es $0.2943$. Es una cantidad sobre los límites del método de
+construcción de Elsholtz–Roth. **No dice nada nuevo sobre $r_3(N)$.**
 
 ## Reproducir
 
@@ -70,7 +84,14 @@ pip install -r requirements.txt
 make check        # no escribe nada bajo data/
 ```
 
-`make check` recalcula $r_k(N)$ para $N = 1,\dots,40$ y $k = 3,4,5,6$ (160 valores,
+`make check` (unos segundos) hace tres cosas: compara con OEIS, comprueba los
+certificados de `data/reducible/` con `reducible/verify.py`, y corre `bfs` en los casos
+chicos publicados ($M(5,2) = 10$ con sus 88000 conjuntos, $M(3,3) = 9$).
+
+`make check-m7` (entre 2 y 8 minutos por caso según las opciones del compilador, hasta 1.7 GB cada uno) repite las tres
+corridas que prueban $M(7,2) \le 19$ y compara su salida con la guardada.
+
+Para OEIS, `make check` recalcula $r_k(N)$ para $N = 1,\dots,40$ y $k = 3,4,5,6$ (160 valores,
 cada uno resuelto a optimalidad probada con CP-SAT) y falla si alguno difiere de OEIS.
 El corte en $N = 40$ es por tiempo de cómputo (unos segundos); OEIS llega a $N = 211$
 ($k=3$), 142 ($k=4$), 115 ($k=5$) y 147 ($k=6$), y esos valores no los recalculamos.

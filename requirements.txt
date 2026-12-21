@@ -1,1 +1,3 @@
 ortools>=9.10
+# python-sat only publishes development releases on PyPI, so pin one explicitly
+python-sat==1.9.dev27

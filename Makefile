@@ -1,4 +1,20 @@
-check:
-	python3 scripts/check_oeis.py 40
+CXX ?= g++
+LOGS = data/reducible/logs
 
-.PHONY: check
+# Fast checks. Nothing under data/ is written.
+check: reducible/bfs
+	python3 scripts/check_oeis.py 40
+	python3 reducible/verify.py data/reducible/*.json
+	sh scripts/check_small.sh
+
+# The three exhaustive runs behind M(7,2) <= 19 (minutes, up to 1.7 GB each).
+check-m7: reducible/bfs
+	@for c in 1 14 21; do \
+	  ./reducible/bfs 7,7 20 0 7 $$c | diff - $(LOGS)/Z7x2_K20_start_0_7_$$c.log \
+	    && echo "OK start 0 7 $$c: matches $(LOGS)/Z7x2_K20_start_0_7_$$c.log" || exit 1; \
+	done
+
+reducible/bfs: reducible/bfs.cpp
+	$(CXX) -O2 -o $@ $<
+
+.PHONY: check check-m7
