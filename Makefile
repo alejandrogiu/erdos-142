@@ -16,14 +16,19 @@ check-m7: reducible/bfs
 
 # M(Z/3 x Z/3 x Z/9) <= 26 (about a minute on 4 cores), plus the positive control of the
 # brute-force cross-check.  The full cross-check is `reducible/slices_check 4` (~30 min).
-check-v3: reducible/slices reducible/slices_check
+check-v3: reducible/slices reducible/slices_check reducible/tricaps
 	./reducible/slices 27 4 | diff - $(LOGS)/slices_K27.log && echo "OK slices 27: matches $(LOGS)/slices_K27.log"
 	./reducible/slices_check 1 control-only
+	./reducible/tricaps 3 data/caps/AG33_cap9.txt 2 2>/dev/null | diff - $(LOGS)/tricaps_n3.log && echo "OK tricaps 3: matches $(LOGS)/tricaps_n3.log"
 
-reducible/slices reducible/slices_check: %: %.cpp
+# M((Z/3)^3 x Z/9) <= 59 (about 20 minutes on 8 cores, 1 GB).
+check-v4: reducible/tricaps
+	./reducible/tricaps 4 data/caps/AG43_cap20.txt 8 2>/dev/null | diff - $(LOGS)/tricaps_n4.log && echo "OK tricaps 4: matches $(LOGS)/tricaps_n4.log"
+
+reducible/slices reducible/slices_check reducible/tricaps: %: %.cpp
 	$(CXX) -O2 -fopenmp -o $@ $<
 
 reducible/bfs: reducible/bfs.cpp
 	$(CXX) -O2 -o $@ $<
 
-.PHONY: check check-m7 check-v3
+.PHONY: check check-m7 check-v3 check-v4
