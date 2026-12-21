@@ -2,3 +2,5 @@ __pycache__/
 /explore/
 /refs/
 /reducible/bfs
+/reducible/slices
+/reducible/slices_check

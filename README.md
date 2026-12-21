@@ -61,7 +61,8 @@ así se va a titular.
 | `scripts/check_oeis.py` | recalcula $r_k(N)$ exacto para $N \le 40$, $k = 3,\dots,6$ y compara con OEIS | reproducción |
 | `docs/estado-del-arte.md` | cotas conocidas con fuentes | conocido |
 | `docs/conjuntos-reducibles.md` | $M(7,2) = 19$ y $v_2 \le 19/49$, con método, certificados y límites | nuevo hasta donde vimos; sin revisión externa |
-| `reducible/` | `bfs.cpp` (búsqueda exacta), `verify.py` (chequeo independiente de certificados), `cnf.py` (misma pregunta como SAT) | código |
+| `docs/v3-cota.md` | $M(\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9) = 26$ y $v_3 \le 25/81$, con el argumento y los cómputos | nuevo hasta donde vimos; sin revisión externa |
+| `reducible/` | `bfs.cpp` (búsqueda exacta), `verify.py` (chequeo independiente de certificados), `cnf.py` y `ordgen.py` (misma pregunta como SAT), `slices.cpp` y `slices_check.cpp` (búsqueda en $\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9$) | código |
 | `data/reducible/` | certificados (órdenes de remoción) y salidas de las corridas | datos |
 
 ## Resultados
@@ -72,6 +73,8 @@ así se va a titular.
 | $M(5,2)$ (Elsholtz–Roth) | 10 | 10 | reproducción |
 | $M(7,2)$ | no publicado, hasta donde vimos | 19 | nuevo, sin revisión externa |
 | cota superior de $v_2$ (Elsholtz–Roth, problema abierto 4) | $2/5$ | $19/49 \approx 0.3878$ | nuevo, sin revisión externa |
+| $M(\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9)$ | no publicado, hasta donde vimos | 26 | nuevo, sin revisión externa |
+| cota superior de $v_3$ | $1/3$ | $25/81 \approx 0.3086$ | nuevo, sin revisión externa |
 
 $v_2$ es el mayor área de un conjunto reducible del toro bidimensional; su mejor cota
 inferior publicada es $0.2943$. Es una cantidad sobre los límites del método de
@@ -89,7 +92,8 @@ certificados de `data/reducible/` con `reducible/verify.py`, y corre `bfs` en lo
 chicos publicados ($M(5,2) = 10$ con sus 88000 conjuntos, $M(3,3) = 9$).
 
 `make check-m7` (entre 2 y 8 minutos por caso según las opciones del compilador, hasta 1.7 GB cada uno) repite las tres
-corridas que prueban $M(7,2) \le 19$ y compara su salida con la guardada.
+corridas que prueban $M(7,2) \le 19$ y compara su salida con la guardada. `make check-v3` repite
+la búsqueda que prueba $M(\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9) \le 26$.
 
 Para OEIS, `make check` recalcula $r_k(N)$ para $N = 1,\dots,40$ y $k = 3,4,5,6$ (160 valores,
 cada uno resuelto a optimalidad probada con CP-SAT) y falla si alguno difiere de OEIS.
