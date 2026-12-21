@@ -1,0 +1,14 @@
+K = 35, options per coset: 126
+compatible triples on the first line: 236196
+lines: 12
+stabiliser of (coset 0 choice, coset 1): 162; coset 1 choices kept: 9 of 126
+partial assignments with 2 cosets: 9
+partial assignments with 3 cosets: 185
+partial assignments with 4 cosets: 10422
+partial assignments with 5 cosets: 11223
+partial assignments with 6 cosets: 15579
+partial assignments with 7 cosets: 0
+partial assignments with 8 cosets: 0
+partial assignments with 9 cosets: 0
+complete assignments that are reducible: 0
+NONE: no reducible subset of (Z/9)^2 has >= 35 points

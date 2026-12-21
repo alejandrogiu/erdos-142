@@ -28,10 +28,18 @@ check-v3: reducible/slices reducible/slices_check reducible/tricaps
 check-v4: reducible/tricaps
 	./reducible/tricaps 4 data/caps/AG43_cap20.txt 8 2>/dev/null | diff - $(LOGS)/tricaps_n4.log && echo "OK tricaps 4: matches $(LOGS)/tricaps_n4.log"
 
-reducible/slices reducible/slices_check reducible/tricaps: %: %.cpp
+# M(9,2) <= 30.  K = 32..36 take about 5 minutes on 8 cores; K = 31, the run that gives
+# the bound, takes about 35 minutes more (make check-m9 FULL=1).
+check-m9: reducible/cosets9
+	@for k in 36 35 34 33 32 $(if $(FULL),31); do \
+	  ./reducible/cosets9 $$k | diff - $(LOGS)/cosets9_K$$k.log \
+	    && echo "OK cosets9 $$k: matches $(LOGS)/cosets9_K$$k.log" || exit 1; \
+	done
+
+reducible/slices reducible/slices_check reducible/tricaps reducible/cosets9: %: %.cpp
 	$(CXX) -O2 $(OPENMP) -o $@ $<
 
 reducible/bfs: reducible/bfs.cpp
 	$(CXX) -O2 -o $@ $<
 
-.PHONY: check check-m7 check-v3 check-v4
+.PHONY: check check-m7 check-v3 check-v4 check-m9
