@@ -1,0 +1,60 @@
+# Qué dan los certificados para conjuntos sin progresiones en $(\mathbb Z/m\mathbb Z)^n$
+
+Esta nota es la única del repo que habla de conjuntos **sin progresiones de 3
+términos**, y no solo de los límites de un método. Pero es sobre $(\mathbb Z/m\mathbb
+Z)^n$ con $m$ fijo y $n \to \infty$, **no** sobre los enteros: no dice nada de $r_3(N)$
+ni de la fórmula asintótica que pide el problema 142.
+
+## El principio (publicado)
+
+Elsholtz–Proske–Sauermann ([arXiv:2401.12802](https://arxiv.org/abs/2401.12802),
+Proposición 2.4), citado como Proposición 2.2 en Elsholtz–Roth
+([arXiv:2611.40206](https://arxiv.org/abs/2611.40206)): si $S \subseteq (\mathbb
+Z/m\mathbb Z)^d$ es reducible, entonces $(\mathbb Z/m\mathbb Z)^n$ contiene un conjunto
+sin progresiones de 3 términos de tamaño $|S|^{n/d - O(\log n)}$.
+
+Con $\rho(m) = \lim_n r_3((\mathbb Z/m\mathbb Z)^n)^{1/n}$ (Elsholtz–Roth, Observación
+7.4), cada conjunto reducible da $\rho(m) \ge |S|^{1/d}$. Así que **cada certificado de
+`data/reducible/` es una cota inferior de $\rho(m)$**, verificable con `verify.py`.
+
+## La tabla
+
+"Clásica" es $(m+1)/2$ para $m$ impar (Salem–Spencer, Behrend) y $(m+2)/2$ para $m$ par
+(Elsholtz–Pach, [arXiv:1903.08266](https://arxiv.org/abs/1903.08266)). "General" es
+$0.554993\,m$ (Elsholtz–Roth, Teorema 1.1(b)), que vale para todo $m$.
+
+| $m$ | certificado | $\rho(m) \ge$ | clásica | general |
+| --- | --- | --- | --- | --- |
+| 7 | `Z7x2_19.json` | $\sqrt{19} \approx 4.3589$ | 4 | 3.885 |
+| 8 | `Z8x2_27.json` | $\sqrt{27} \approx 5.1962$ | 5 | 4.440 |
+| 9 | `Z9x2_30.json` | $\sqrt{30} \approx 5.4772$ | 5 | 4.995 |
+| 11 | `Z11x2_42.json` | $\sqrt{42} \approx 6.4807$ | 6 | 6.105 |
+| 13 | `Z13x2_58.json` | $\sqrt{58} \approx 7.6158$ | 7 | 7.215 |
+| 5 | `Z5x3_36.json` | $36^{1/3} \approx 3.3019$ | 3 | 2.775 |
+
+Para $m = 7$ el valor $\sqrt{19}$ es lo mejor que puede dar la dimensión 2, porque
+$M(7,2) = 19$ es exacto ([conjuntos-reducibles.md](conjuntos-reducibles.md)).
+
+## Qué es nuevo y qué no: lo que sabemos y lo que no
+
+- **$m = 5$ no es nuevo.** Elsholtz–Roth (introducción) dicen que el primer autor y
+  estudiantes tienen, en trabajo no publicado, un conjunto reducible de 36 puntos en
+  dimensión 3 y, con un refinamiento, $r_3(\mathbb F_5^n) \ge 3.3074^n$. Nuestro
+  certificado de 36 puntos es un redescubrimiento y queda por debajo de eso. La cota
+  publicada anterior es $35^{1/3} \approx 3.271$ (citada en arXiv:2401.12802).
+- **$m = 7, 8, 9, 11, 13$: no sabemos si son nuevos.** Superan a la cota clásica y a la
+  general, pero para módulos chicos suele haber construcciones específicas y **no
+  hicimos una búsqueda bibliográfica que alcance para afirmar que no hay una mejor**.
+  Los tres trabajos citados arriba solo dan cotas específicas para $m = 3$, $4$, $5$ y
+  $15$. Hay que tratarlo como "mejor que las cotas generales que conocemos", nada más.
+- En dimensión 3, para $m = 7$ la búsqueda dio 77 puntos, y $77^{1/3} \approx 4.254 <
+  \sqrt{19}$: no mejora.
+
+## Cómo se encontraron
+
+`reducible/anneal.cpp`: recocido simulado sobre órdenes de agregado. Una permutación del
+grupo se decodifica agregando cada punto que no sea punto medio de dos anteriores, así
+que todo lo que produce es reducible por construcción; igual, lo que cuenta es que el
+certificado pase `verify.py`. Es heurístico: no dice nada sobre el máximo. Reemplaza a
+la búsqueda golosa de antes ($M(11,2) \ge 41$ pasa a $\ge 42$ y $M(5,3) \ge 34$ a
+$\ge 36$); para $m = 9$ no superó los 30 puntos que ya había.
