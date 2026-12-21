@@ -12,7 +12,11 @@
 #include <cstdlib>
 #include <set>
 #include <vector>
+#ifdef _OPENMP
 #include <omp.h>
+#else
+static void omp_set_num_threads(int) {}   // built without OpenMP: single thread
+#endif
 typedef unsigned __int128 u128;
 static int P[81][3];
 static int id(int a, int b, int c) { return ((a % 3 + 3) % 3) * 27 + ((b % 3 + 3) % 3) * 9 + ((c % 9 + 9) % 9); }

@@ -136,15 +136,24 @@ sumo 4 puntos) da $M \le 4 \cdot 9 + 5 \cdot 8 = 76$, o sea $76/243 \approx 0.31
 
 ### En qué descansa
 
-- En que `slices.cpp`, `slices_check.cpp` y la vía SAT no compartan un error. Son
-  tres caminos distintos (dos en C++ y uno en Python con Kissat), pero escritos por la
-  misma sesión, y los tres usan la reducción a tres caps de 9 puntos.
-- En los pasos 1 y 4, que son argumentos nuestros (cortos; el 1 está calcado de los
-  Lemas 2.3 y 2.4 del paper).
+- **El paso 3.3 (ninguna terna de caps de 9 puntos es reducible)** tiene cuatro
+  comprobaciones: `slices.cpp`, `slices_check.cpp` y la vía SAT, escritas por la misma
+  sesión, y un buscador del revisor externo, sin código del repo, que probó las
+  345 948 408 ternas con el mismo resultado ([issue 8](https://github.com/alejandrogiu/erdos-142/issues/8)).
+  Todas usan la reducción a tres caps de 9 puntos (puntos 1 y 2 del paso 3).
+- **Los pasos 1 y 4** son argumentos nuestros, no cómputos. El revisor externo los
+  rehízo a mano y no encontró errores; no hay otra verificación.
 - En la Proposición 7.2(a) de Elsholtz–Roth para el punto 1 del paso 3 (reducible en
   $\mathbb F_3^d$ equivale a cap), y en el valor 9 del cap máximo de $AG(3,3)$, que
   `bfs` recalcula.
-- Sin revisión externa.
+
+### Qué no dice sobre $v_4$
+
+Por el Corolario 7.6 de Elsholtz–Roth, $v_4 \le v_3$. Con la cota nueva eso da
+$v_4 \le 25/81 \approx 0.309$, que es **peor** que el $20/81 \approx 0.247$ publicado:
+este resultado no mejora nada en dimensión 4.
+La cota de $v_4$ que sí mejora la publicada está en [v4-cota.md](v4-cota.md) y sale
+de otro cómputo.
 
 ## Por qué este grupo
 

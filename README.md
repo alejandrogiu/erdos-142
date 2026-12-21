@@ -97,6 +97,8 @@ chicos publicados ($M(5,2) = 10$ con sus 88000 conjuntos, $M(3,3) = 9$).
 corridas que prueban $M(7,2) \le 19$ y compara su salida con la guardada. `make check-v3` repite
 la búsqueda que prueba $M(\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9) \le 26$. `make check-v4`
 repite la de $M((\mathbb Z/3)^3 \times \mathbb Z/9) \le 59$ (unos 20 minutos).
+Usan OpenMP si el compilador acepta `-fopenmp`; si no (Apple clang sin libomp), compilan
+igual y corren en un solo hilo.
 
 Para OEIS, `make check` recalcula $r_k(N)$ para $N = 1,\dots,40$ y $k = 3,4,5,6$ (160 valores,
 cada uno resuelto a optimalidad probada con CP-SAT) y falla si alguno difiere de OEIS.

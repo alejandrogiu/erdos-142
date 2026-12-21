@@ -21,7 +21,11 @@
 #include <cstdlib>
 #include <vector>
 #include <unordered_set>
+#ifdef _OPENMP
 #include <omp.h>
+#else
+static void omp_set_num_threads(int) {}   // built without OpenMP: single thread
+#endif
 using namespace std;
 typedef unsigned __int128 mask;
 static int n, N;

@@ -24,7 +24,11 @@
 #include <map>
 #include <unordered_map>
 #include <vector>
+#ifdef _OPENMP
 #include <omp.h>
+#else
+static void omp_set_num_threads(int) {}   // built without OpenMP: single thread
+#endif
 using namespace std;
 typedef unsigned __int128 mask;
 static const int N = 81;

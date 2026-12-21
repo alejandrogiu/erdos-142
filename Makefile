@@ -1,5 +1,8 @@
 CXX ?= g++
 LOGS = data/reducible/logs
+# -fopenmp only if the compiler accepts it (Apple clang does not); without it the
+# searches run on one thread.
+OPENMP := $(shell echo 'int main(){}' | $(CXX) -fopenmp -x c++ - -o /dev/null 2>/dev/null && echo -fopenmp)
 
 # Fast checks. Nothing under data/ is written.
 check: reducible/bfs
@@ -26,7 +29,7 @@ check-v4: reducible/tricaps
 	./reducible/tricaps 4 data/caps/AG43_cap20.txt 8 2>/dev/null | diff - $(LOGS)/tricaps_n4.log && echo "OK tricaps 4: matches $(LOGS)/tricaps_n4.log"
 
 reducible/slices reducible/slices_check reducible/tricaps: %: %.cpp
-	$(CXX) -O2 -fopenmp -o $@ $<
+	$(CXX) -O2 $(OPENMP) -o $@ $<
 
 reducible/bfs: reducible/bfs.cpp
 	$(CXX) -O2 -o $@ $<
