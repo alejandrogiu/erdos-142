@@ -58,7 +58,9 @@ int main(int argc, char **argv) {
     omp_set_num_threads(atoi(argv[3]));
     for (int a = 0; a < N; a++) { int v[4], w[4], r[4]; digits(a, v); for (int j = 0; j < n; j++) r[j] = -v[j]; negt[a] = undig(r);
         for (int b = 0; b < N; b++) { digits(b, w); for (int j = 0; j < n; j++) r[j] = v[j] + w[j]; addt[a][b] = undig(r); } }
-    mask cap0 = 0; { FILE *f = fopen(argv[2], "r"); int x; while (fscanf(f, "%d", &x) == 1) cap0 |= bit(x); fclose(f); }
+    mask cap0 = 0; { FILE *f = fopen(argv[2], "r"); if (!f) { fprintf(stderr, "cannot open %s\n", argv[2]); return 2; }
+      int x; while (fscanf(f, "%d", &x) == 1) { if (x < 0 || x >= N) { fprintf(stderr, "%s: point %d out of range 0..%d\n", argv[2], x, N - 1); fclose(f); return 2; } cap0 |= bit(x); }
+      fclose(f); }
     int s = pc(cap0); int s2 = argc > 4 ? atoi(argv[4]) : s;
     if (!iscap(cap0)) { printf("input is not a cap\n"); return 1; }
     // generators of AGL(n,3) as permutations
