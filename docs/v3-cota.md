@@ -126,15 +126,19 @@ sumo 4 puntos) da $M \le 4 \cdot 9 + 5 \cdot 8 = 76$, o sea $76/243 \approx 0.31
   reducible y que ninguna extensión a 27 puntos lo es.
 - **Controles de `slices`.** Con $K = 26$ encuentra un conjunto de 26 puntos (o sea que
   no descarta de más), y ese conjunto pasa `verify.py`.
-- **SAT.** La codificación SAT general (`reducible/ordgen.py`) con Kissat encuentra
-  conjuntos de 24, 25 y 26 puntos en segundos. Para 27 puntos no terminó: lo cortamos
-  a los 30 minutos de CPU sin respuesta, así que **no** hay confirmación por SAT de la
-  cota superior.
+- **SAT.** `reducible/sat_v3.py` recalcula en Python las 78 clases de $A_0$ y, para
+  cada una, le pasa a Kissat la codificación general de `ordgen.py` con $A_0$ fijo y
+  cláusulas redundantes que dicen que las otras dos clases son caps de 9 puntos. Las
+  78 dan UNSATISFIABLE (`data/reducible/logs/sat_v3_K27.log`, unos 15 minutos con 7
+  procesos). No guardamos pruebas DRAT, así que esto confía en Kissat. La misma
+  codificación sin fijar $A_0$ encuentra conjuntos de 24, 25 y 26 puntos en segundos
+  y no terminó para 27 en 45 minutos.
 
 ### En qué descansa
 
-- En que `slices.cpp` y `slices_check.cpp` no compartan un error. Son dos programas
-  escritos por separado, pero por la misma sesión.
+- En que `slices.cpp`, `slices_check.cpp` y la vía SAT no compartan un error. Son
+  tres caminos distintos (dos en C++ y uno en Python con Kissat), pero escritos por la
+  misma sesión, y los tres usan la reducción a tres caps de 9 puntos.
 - En los pasos 1 y 4, que son argumentos nuestros (cortos; el 1 está calcado de los
   Lemas 2.3 y 2.4 del paper).
 - En la Proposición 7.2(a) de Elsholtz–Roth para el punto 1 del paso 3 (reducible en
