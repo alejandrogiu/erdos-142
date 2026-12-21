@@ -1,5 +1,8 @@
 CXX ?= g++
 LOGS = data/reducible/logs
+# -fopenmp only if the compiler accepts it (Apple clang does not); without it the
+# searches run on one thread.
+OPENMP := $(shell echo 'int main(){}' | $(CXX) -fopenmp -x c++ - -o /dev/null 2>/dev/null && echo -fopenmp)
 
 # Fast checks. Nothing under data/ is written.
 check: reducible/bfs
@@ -14,7 +17,16 @@ check-m7: reducible/bfs
 	    && echo "OK start 0 7 $$c: matches $(LOGS)/Z7x2_K20_start_0_7_$$c.log" || exit 1; \
 	done
 
+# M(Z/3 x Z/3 x Z/9) <= 26 (about a minute on 4 cores), plus the positive control of the
+# brute-force cross-check.  The full cross-check is `reducible/slices_check 4` (~30 min).
+check-v3: reducible/slices reducible/slices_check
+	./reducible/slices 27 4 | diff - $(LOGS)/slices_K27.log && echo "OK slices 27: matches $(LOGS)/slices_K27.log"
+	./reducible/slices_check 1 control-only
+
+reducible/slices reducible/slices_check: %: %.cpp
+	$(CXX) -O2 $(OPENMP) -o $@ $<
+
 reducible/bfs: reducible/bfs.cpp
 	$(CXX) -O2 -o $@ $<
 
-.PHONY: check check-m7
+.PHONY: check check-m7 check-v3
