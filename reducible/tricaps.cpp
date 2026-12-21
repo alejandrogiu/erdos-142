@@ -16,6 +16,7 @@
 //   s2 = (cap size) - 1: control run, A2 ranges over the caps of that size inside maximal
 //        caps; stops at the first reducible triple and prints it.
 #include <algorithm>
+#include <atomic>
 #include <cstdint>
 #include <cstdio>
 #include <cstdlib>
@@ -86,14 +87,14 @@ int main(int argc, char **argv) {
     mask neg0 = 0; for (mask X = cap0; X; X &= X - 1) neg0 |= bit(negt[low(X)]);
     vector<mask> D; for (mask T : caps) if (!(T & neg0)) D.push_back(T);
     printf("caps disjoint from -A0: %zu; caps for A2: %zu\n", D.size(), caps2.size()); fflush(stdout);
-    long long total = 0, good = 0; mask w0 = 0, w1 = 0, w2 = 0; int wu = -1;
+    long long total = 0, good = 0; mask w0 = 0, w1 = 0, w2 = 0; int wu = -1; std::atomic<bool> stop(false);
     for (int u = 1; u < N; u++) {
         vector<mask> P; for (mask T : caps2) if (T & bit(u)) P.push_back(T);
         int tau[3] = {negt[u], 0, u};
         #pragma omp parallel for schedule(dynamic, 1) reduction(+:total, good)
         for (size_t i = 0; i < D.size(); i++) {
             for (size_t j = 0; j < P.size(); j++) {
-                if (s2 != s && wu >= 0) break;
+                if (s2 != s && stop) break;
                 total++;
                 mask S[3] = {cap0, D[i], P[j]};
                 bool changed = true;
@@ -108,7 +109,8 @@ int main(int argc, char **argv) {
                 }
                 if (!(S[0] | S[1] | S[2])) { good++;
                     #pragma omp critical
-                    { w0 = cap0; w1 = D[i]; w2 = P[j]; wu = u; } }
+                    { if (wu < 0) { w0 = cap0; w1 = D[i]; w2 = P[j]; wu = u; } }
+                    stop = true; }
             }
         }
         if (good && s2 != s) break;
