@@ -111,8 +111,9 @@ y un orden total; no comparte código con `bfs.cpp`). Con Kissat 4.0.5:
 | $(0,0),(1,0),(3,0)$ | UNSATISFIABLE |
 | $(0,0),(1,0),(2,0)$ | UNSATISFIABLE (más de 20 minutos de CPU; los otros dos, menos) |
 
-No pedimos ni verificamos pruebas DRAT, así que esto confía en Kissat. Las salidas de
-Kissat no están guardadas en el repo; se regeneran con `cnf.py`.
+Las salidas están en `data/reducible/logs/kissat_*.log`, cada una con la versión de
+Kissat y el SHA-256 del CNF que genera `cnf.py`. No pedimos ni verificamos pruebas
+DRAT, así que esto confía en Kissat.
 
 ### En qué descansa la afirmación
 
@@ -137,13 +138,14 @@ Para $m$ par la cota $M(m,2)/m^2$ es peor, por los puntos de 2-torsión.
 
 ## Lo que no salió
 
-- **$m = 9$ y más.** Para bajar de $19/49$ con $m = 9$ haría falta probar
-  $M(9,2) \le 31$. La búsqueda golosa da $M(9,2) \ge 28$ y $M(11,2) \ge 41$, sin
-  certificado guardado. Con `bfs` y $K = 32$ los niveles crecen
-  75, 2763, 66557, 1177227, 16274652 (niveles 4 a 8) y cortamos ahí: no es viable con
-  este método.
+- **$m = 9$ y más.** $M(9,2) \ge 30$ (certificado `Z9x2_30.json`, encontrado con un
+  solver SAT) y $M(11,2) \ge 41$ (`Z11x2_41.json`, búsqueda golosa). Para bajar de
+  $19/49$ con $m = 9$ haría falta $M(9,2) \le 31$, así que como mucho se ganaría
+  $31/81 \approx 0.3827$: poco, y caro. Con `bfs` y $K = 32$ los niveles crecen
+  75, 2763, 66557, 1177227, 16274652 (niveles 4 a 8) y cortamos ahí.
 - **Dimensión 3.** La cota conocida es $v_3 \le 1/3$ (de $M(3,3) = 9$). Mejorarla con
-  $m = 5$ pide $M(5,3) \le 41$ sobre 125 puntos (la golosa da $\ge 34$); no lo intentamos.
+  $m = 5$ pide $M(5,3) \le 41$ sobre 125 puntos (la golosa da $\ge 34$, certificado
+  `Z5x3_34.json`); no lo intentamos.
 - **Grupos no cuadrados.** $\mathbb Z/a \times \mathbb Z/b$ con $a, b$ coprimos es
   cíclico y da densidad cerca de $1/2$. $\mathbb Z/3 \times \mathbb Z/9$ da $12/27$,
   peor que $19/49$.

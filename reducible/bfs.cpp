@@ -20,7 +20,14 @@
 //        indices in mixed radix, first coordinate most significant)
 // output: per level the number of sets kept; "FOUND" with an addition order, or
 //         "NONE: no reducible set with >= K points extends the start set".
-#include <bits/stdc++.h>
+#include <algorithm>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <map>
+#include <set>
+#include <vector>
 using namespace std;
 typedef unsigned __int128 mask;
 static int d, n, K;
@@ -76,12 +83,34 @@ int main(int argc, char **argv) {
         }
         for (auto &kv : seen) { dirs.push_back(kv.first); caps.push_back(kv.second); }
     }
+    // extra subgroups with a known cap: arguments "sub=CAP:g1/g2/..." (generators as comma
+    // lists).  CAP must be an upper bound for the size of a reducible subset of the
+    // subgroup <g1,g2,...> (e.g. its exact M, computed by this program).  A coset of a
+    // subgroup H is a translate of H, and translations preserve reducibility.
+    int nargs = argc;
+    for (int i = 3; i < argc; i++) if (!strncmp(argv[i], "sub=", 4)) {
+        if (nargs == argc) nargs = i;
+        int cap = atoi(argv[i] + 4); char *q = strchr(argv[i], ':') + 1;
+        vector<vector<int>> gens; vector<int> cur; int val = 0; bool have = false;
+        for (;; q++) {
+            if (*q >= '0' && *q <= '9') { val = val * 10 + (*q - '0'); have = true; continue; }
+            if (have) { cur.push_back(val); val = 0; have = false; }
+            if (*q == '/' || *q == 0) { if ((int)cur.size() == d) gens.push_back(cur); cur.clear(); }
+            if (*q == 0) break;
+        }
+        mask H = bit(0); bool grew = true;
+        while (grew) { grew = false; for (int a = 0; a < n; a++) if (H & bit(a)) for (auto &g : gens) { auto p = coord(a); for (int j = 0; j < d; j++) p[j] += g[j]; int b = index(p); if (!(H & bit(b))) { H |= bit(b); grew = true; } } }
+        set<mask> cos;
+        for (int a = 0; a < n; a++) { auto p = coord(a); mask L = 0; for (int h = 0; h < n; h++) if (H & bit(h)) { auto r = coord(h); for (int j = 0; j < d; j++) r[j] += p[j]; L |= bit(index(r)); } cos.insert(L); }
+        dirs.push_back(vector<mask>(cos.begin(), cos.end())); caps.push_back(cap);
+        fprintf(stderr, "subgroup of order %d, %zu cosets, cap %d\n", pc(H), cos.size(), cap);
+    }
+    argc = nargs;
     mask S0 = 0; vector<int> start;
     for (int i = 3; i < argc; i++) { int p = atoi(argv[i]); S0 |= bit(p); start.push_back(p); }
     // the start order must itself be valid
     { mask T = 0; for (int p : start) { if (midset(T) & bit(p)) { printf("NONE: start order invalid\n"); return 0; } T |= bit(p); } }
     vector<mask> level{S0};
-    unordered_map<uint64_t, int> dummy;
     int size = pc(S0);
     vector<vector<mask>> history; history.push_back(level);
     while (true) {
