@@ -60,9 +60,9 @@ así se va a titular.
 | `data/oeis/` | b-files y entradas de OEIS A003002–A003005 ($k=3,\dots,6$), bajados el 2026-12-21 | conocido |
 | `scripts/check_oeis.py` | recalcula $r_k(N)$ exacto para $N \le 40$, $k = 3,\dots,6$ y compara con OEIS | reproducción |
 | `docs/estado-del-arte.md` | cotas conocidas con fuentes | conocido |
-| `docs/conjuntos-reducibles.md` | $M(7,2) = 19$ y $v_2 \le 19/49$, con método, certificados y límites | nuevo hasta donde vimos; sin revisión externa |
-| `docs/m9-cota.md` | $M(9,2) = 30$ y $v_2 \le 10/27$ | nuevo hasta donde vimos; un solo programa, sin revisión externa |
-| `docs/v3-cota.md` | $M(\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9) = 26$ y $v_3 \le 25/81$, con el argumento y los cómputos | nuevo hasta donde vimos; sin revisión externa |
+| `docs/conjuntos-reducibles.md` | $M(7,2) = 19$ y $v_2 \le 19/49$, con método, certificados y límites | nuevo hasta donde vimos; cómputo reproducido por la revisión externa (IA), sin revisión humana |
+| `docs/m9-cota.md` | $M(9,2) = 30$ y $v_2 \le 10/27$ | nuevo hasta donde vimos; cómputo reproducido por la revisión externa (IA), sin revisión humana |
+| `docs/v3-cota.md` | $M(\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9) = 26$ y $v_3 \le 25/81$, con el argumento y los cómputos | nuevo hasta donde vimos; cómputo reproducido por la revisión externa (IA), sin revisión humana |
 | `reducible/` | `bfs.cpp` (búsqueda exacta), `verify.py` (chequeo independiente de certificados), `cnf.py` y `ordgen.py` (misma pregunta como SAT), `slices.cpp` y `slices_check.cpp` (búsqueda en $\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9$) | código |
 | `data/reducible/` | certificados (órdenes de remoción) y salidas de las corridas | datos |
 
@@ -72,10 +72,10 @@ así se va a titular.
 | --- | --- | --- | --- |
 | $r_k(N)$, $N \le 40$, $k = 3..6$ | OEIS A003002–A003005 | coinciden los 160 | reproducción |
 | $M(5,2)$ (Elsholtz–Roth) | 10 | 10 | reproducción |
-| $M(7,2)$ | no publicado, hasta donde vimos | 19 | nuevo, sin revisión externa |
-| cota superior de $v_2$ (Elsholtz–Roth, problema abierto 4) | $2/5$ | $10/27 \approx 0.3704$ (antes $19/49$) | nuevo; un solo programa, sin revisión externa |
-| $M(\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9)$ | no publicado, hasta donde vimos | 26 | nuevo, sin revisión externa |
-| cota superior de $v_3$ | $1/3$ | $25/81 \approx 0.3086$ | nuevo, sin revisión externa |
+| $M(7,2)$ | no publicado, hasta donde vimos | 19 | nuevo; cómputo reproducido por la revisión externa (IA), sin revisión humana |
+| cota superior de $v_2$ (Elsholtz–Roth, problema abierto 4) | $2/5$ | $10/27 \approx 0.3704$ (antes $19/49$) | nuevo; cómputo reproducido por la revisión externa (IA), sin revisión humana |
+| $M(\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9)$ | no publicado, hasta donde vimos | 26 | nuevo; cómputo reproducido por la revisión externa (IA), sin revisión humana |
+| cota superior de $v_3$ | $1/3$ | $25/81 \approx 0.3086$ | nuevo; cómputo reproducido por la revisión externa (IA), sin revisión humana |
 
 $v_2$ es el mayor área de un conjunto reducible del toro bidimensional; su mejor cota
 inferior publicada es $0.2943$. Es una cantidad sobre los límites del método de

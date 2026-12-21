@@ -94,15 +94,28 @@ salidas guardadas; `make check-m9 FULL=1` agrega $K = 31$.
   se compara en `make check-m9`.
 - **Sin la segunda reducción por simetría.** `cosets9 33 nosym` prueba las 171
   elecciones de la segunda clase en vez de 13 y tampoco encuentra nada
-  (`cosets9_K33_nosym.log`). Para $K = 31$ y $32$ esa corrida no se hizo: cuesta unas
-  12 veces más.
+  (`cosets9_K33_nosym.log`). `cosets9 32 nosym` tampoco (`cosets9_K32_nosym.log`),
+  con los mismos contadores que obtuvo la revisión. Para $K = 31$ esa corrida no se
+  hizo (varias horas): ahí la reducción descansa en el argumento de órbitas.
+- **Segundo programa.** La revisión externa (Claude, issue 14) escribió un buscador
+  propio en C++, sin código de este repo, con otra prueba de reducibilidad (puntos
+  medios por pares) y otra enumeración del estabilizador. Con $K = 31$ no encuentra
+  nada, y reproduce contador por contador las salidas de $K = 31, \dots, 36$ y de
+  `33 nosym`; con $K = 30$ encuentra un conjunto. Ese programa no está en este repo.
+- **Alcance de esa comprobación.** Confirma el cómputo, no es un método distinto:
+  usa la misma descomposición en clases y la misma simetría sobre la primera clase.
+- **No hay atajo por tamaños.** Las ternas de caps de 4 puntos sobre una recta del
+  cociente que son reducibles son 5832 en cada recta (hay reducibles de 12 puntos en
+  $\mathbb Z/3 \times \mathbb Z/9$). Con 31 puntos el déficit es 5, así que ningún
+  perfil de tamaños por clase se descarta de entrada.
 - **SAT: sin resultado.** Kissat sobre la codificación de `ordgen.py 9,9 K` no
   terminó en 100 minutos de CPU ni para $K = 31$ ni para $K = 32$. No hay confirmación
   por SAT.
 
 ## En qué descansa
 
-- En `reducible/cosets9.cpp`, un solo programa escrito en esta sesión, y en los dos
-  argumentos de simetría de arriba. **No hay todavía una segunda implementación
-  independiente ni revisión externa.**
+- En `reducible/cosets9.cpp` y en los dos argumentos de simetría de arriba. El cómputo
+  fue reproducido por la revisión externa (una IA, no un matemático) con un programa
+  propio, y los argumentos rehechos a mano por ella. No hay revisión humana ni
+  confirmación por un método distinto.
 - En la Proposición 7.5(b) de Elsholtz–Roth para pasar de $M(9,2)$ a $v_2$.
