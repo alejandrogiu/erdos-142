@@ -109,16 +109,16 @@ y un orden total; no comparte código con `bfs.cpp`). Con Kissat 4.0.5:
 | --- | --- |
 | $(0,0),(1,0),(0,1)$ | UNSATISFIABLE |
 | $(0,0),(1,0),(3,0)$ | UNSATISFIABLE |
-| $(0,0),(1,0),(2,0)$ | sin terminar al escribir esto (más de 20 minutos de CPU) |
+| $(0,0),(1,0),(2,0)$ | UNSATISFIABLE (más de 20 minutos de CPU; los otros dos, menos) |
 
-Es una confirmación parcial: dos de tres casos. No pedimos ni verificamos pruebas DRAT,
-así que además confía en Kissat.
+No pedimos ni verificamos pruebas DRAT, así que esto confía en Kissat. Las salidas de
+Kissat no están guardadas en el repo; se regeneran con `cnf.py`.
 
 ### En qué descansa la afirmación
 
 - En que `bfs.cpp` no tenga errores. A favor: reproduce $M(5,2) = 10$ con el conteo
   exacto de 88000, $M(3,3) = 9$, el valor 18 para $\mathbb Z/35$ escrito de dos maneras,
-  y coincide con Kissat en los dos casos de $m = 7$ que Kissat terminó. Con $K = 19$ el mismo programa
+  y coincide con Kissat en los tres casos de $m = 7$. Con $K = 19$ el mismo programa
   encuentra conjuntos de 19 puntos, así que la poda no los descarta.
 - En la Proposición 7.5(b) de Elsholtz–Roth, que usamos sin revisar su demostración; el
   paper no está arbitrado.
