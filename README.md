@@ -62,6 +62,7 @@ así se va a titular.
 | `docs/estado-del-arte.md` | cotas conocidas con fuentes | conocido |
 | `docs/conjuntos-reducibles.md` | $M(7,2) = 19$ y $v_2 \le 19/49$, con método, certificados y límites | nuevo hasta donde vimos; sin revisión externa |
 | `docs/v3-cota.md` | $M(\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9) = 26$ y $v_3 \le 25/81$, con el argumento y los cómputos | nuevo hasta donde vimos; sin revisión externa |
+| `docs/v4-cota.md` | $M((\mathbb Z/3)^3 \times \mathbb Z/9) \le 59$ y $v_4 \le 1559/6561$; otra prueba de la cota de $v_3$ | nuevo hasta donde vimos; cómputo reproducido por la revisión externa (IA), sin revisión humana |
 | `reducible/` | `bfs.cpp` (búsqueda exacta), `verify.py` (chequeo independiente de certificados), `cnf.py` y `ordgen.py` (misma pregunta como SAT), `slices.cpp` y `slices_check.cpp` (búsqueda en $\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9$) | código |
 | `data/reducible/` | certificados (órdenes de remoción) y salidas de las corridas | datos |
 
@@ -75,6 +76,7 @@ así se va a titular.
 | cota superior de $v_2$ (Elsholtz–Roth, problema abierto 4) | $2/5$ | $19/49 \approx 0.3878$ | nuevo, sin revisión externa |
 | $M(\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9)$ | no publicado, hasta donde vimos | 26 | nuevo, sin revisión externa |
 | cota superior de $v_3$ | $1/3$ | $25/81 \approx 0.3086$ | nuevo, sin revisión externa |
+| cota superior de $v_4$ | $20/81 \approx 0.2469$ | $1559/6561 \approx 0.2376$ | nuevo; cómputo reproducido por la revisión externa (IA) |
 
 $v_2$ es el mayor área de un conjunto reducible del toro bidimensional; su mejor cota
 inferior publicada es $0.2943$. Es una cantidad sobre los límites del método de
@@ -93,9 +95,10 @@ chicos publicados ($M(5,2) = 10$ con sus 88000 conjuntos, $M(3,3) = 9$).
 
 `make check-m7` (entre 2 y 8 minutos por caso según las opciones del compilador, hasta 1.7 GB cada uno) repite las tres
 corridas que prueban $M(7,2) \le 19$ y compara su salida con la guardada. `make check-v3` repite
-la búsqueda que prueba $M(\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9) \le 26$.
-Usa OpenMP si el compilador acepta `-fopenmp`; si no (Apple clang sin libomp), compila
-igual y corre en un solo hilo.
+la búsqueda que prueba $M(\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9) \le 26$. `make check-v4`
+repite la de $M((\mathbb Z/3)^3 \times \mathbb Z/9) \le 59$ (unos 20 minutos).
+Usan OpenMP si el compilador acepta `-fopenmp`; si no (Apple clang sin libomp), compilan
+igual y corren en un solo hilo.
 
 Para OEIS, `make check` recalcula $r_k(N)$ para $N = 1,\dots,40$ y $k = 3,4,5,6$ (160 valores,
 cada uno resuelto a optimalidad probada con CP-SAT) y falla si alguno difiere de OEIS.
