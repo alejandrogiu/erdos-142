@@ -139,13 +139,13 @@ Para $m$ par la cota $M(m,2)/m^2$ es peor, por los puntos de 2-torsión.
 ## Lo que no salió
 
 - **$m = 9$ y más.** $M(9,2) \ge 30$ (certificado `Z9x2_30.json`, encontrado con un
-  solver SAT) y $M(11,2) \ge 41$ (`Z11x2_41.json`, búsqueda golosa). Para bajar de
+  solver SAT) y $M(11,2) \ge 42$ (`Z11x2_42.json`, recocido simulado). Para bajar de
   $19/49$ con $m = 9$ haría falta $M(9,2) \le 31$, así que como mucho se ganaría
   $31/81 \approx 0.3827$: poco, y caro. Con `bfs` y $K = 32$ los niveles crecen
   75, 2763, 66557, 1177227, 16274652 (niveles 4 a 8) y cortamos ahí.
 - **Dimensión 3.** La cota conocida es $v_3 \le 1/3$ (de $M(3,3) = 9$). Mejorarla con
-  $m = 5$ pide $M(5,3) \le 41$ sobre 125 puntos (la golosa da $\ge 34$, certificado
-  `Z5x3_34.json`); no lo intentamos.
+  $m = 5$ pide $M(5,3) \le 41$ sobre 125 puntos (el recocido da $\ge 36$, certificado
+  `Z5x3_36.json`); no lo intentamos.
 - **Grupos no cuadrados.** $\mathbb Z/a \times \mathbb Z/b$ con $a, b$ coprimos es
   cíclico y da densidad cerca de $1/2$. $\mathbb Z/3 \times \mathbb Z/9$ da $12/27$,
   peor que $19/49$.
