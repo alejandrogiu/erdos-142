@@ -1,0 +1,4 @@
+9-caps in the AGL(3,3)-orbit of the input: 2106
+9-caps containing 0, e1, e2: exhaustive search 63, of which in the orbit 63; orbit members containing them 63
+caps disjoint from -A0: 2; caps for A2: 2106
+triples tested: 36504, reducible: 0

@@ -152,6 +152,8 @@ sumo 4 puntos) da $M \le 4 \cdot 9 + 5 \cdot 8 = 76$, o sea $76/243 \approx 0.31
 Por el Corolario 7.6 de Elsholtz–Roth, $v_4 \le v_3$. Con la cota nueva eso da
 $v_4 \le 25/81 \approx 0.309$, que es **peor** que el $20/81 \approx 0.247$ publicado:
 este resultado no mejora nada en dimensión 4.
+La cota de $v_4$ que sí mejora la publicada está en [v4-cota.md](v4-cota.md) y sale
+de otro cómputo.
 
 ## Por qué este grupo
 

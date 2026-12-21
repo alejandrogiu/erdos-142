@@ -142,11 +142,11 @@ Para $m$ par la cota $M(m,2)/m^2$ es peor, por los puntos de 2-torsión.
   1177227, 16274652 (niveles 4 a 8) y cortamos ahí. Salió después con otro método
   (clases de $3(\mathbb Z/9)^2$): $M(9,2) = 30$ y $v_2 \le 10/27$, en
   [m9-cota.md](m9-cota.md).
-- **$m = 11$.** Solo la cota inferior $M(11,2) \ge 41$ (`Z11x2_41.json`, búsqueda
-  golosa).
+- **$m = 11$.** Solo la cota inferior $M(11,2) \ge 42$ (`Z11x2_42.json`, recocido
+  simulado).
 - **Dimensión 3.** La cota conocida es $v_3 \le 1/3$ (de $M(3,3) = 9$). Mejorarla con
-  $m = 5$ pide $M(5,3) \le 41$ sobre 125 puntos (la golosa da $\ge 34$, certificado
-  `Z5x3_34.json`); no lo intentamos.
+  $m = 5$ pide $M(5,3) \le 41$ sobre 125 puntos (el recocido da $\ge 36$, certificado
+  `Z5x3_36.json`); no lo intentamos.
 - **Grupos no cuadrados.** $\mathbb Z/a \times \mathbb Z/b$ con $a, b$ coprimos es
   cíclico y da densidad cerca de $1/2$. $\mathbb Z/3 \times \mathbb Z/9$ da $12/27$,
   peor que $19/49$.
