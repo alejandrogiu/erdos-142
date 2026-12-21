@@ -11,8 +11,9 @@ cota superior sale de $M(3,4) = 20$, el cap máximo de $AG(4,3)$ (Pellegrino 197
 
 ## Lo nuevo
 
-No lo encontramos publicado; no hubo búsqueda bibliográfica exhaustiva ni revisión
-externa.
+No lo encontramos publicado; no hubo búsqueda bibliográfica exhaustiva. La revisión
+externa (una IA, no un matemático) reprodujo el cómputo con un programa propio; ver
+"Comprobaciones".
 
 Sea $G_d = (\mathbb Z/3)^{d-1} \times \mathbb Z/9$ y $M_d = M(3,d)$ el tamaño del cap
 máximo de $AG(d,3)$ ($M_3 = 9$, $M_4 = 20$).
@@ -89,7 +90,8 @@ $S$ que no es punto medio (el primero que se remueve).
 
 1. Rotando, $p \in A_2$.
 2. Todos los caps de $M_d$ puntos de $AG(d,3)$ son afínmente equivalentes para $d = 3,
-   4$ (conocido; el programa lo vuelve a comprobar, ver abajo). Con una afinidad,
+   4$ (lo comprueba el programa, ver "Que la lista de caps está completa"; acá no
+   se usa ninguna referencia para esto). Con una afinidad,
    $A_0 = K$, un cap fijo. Ahora $u$ es un vector no nulo cualquiera.
 3. Con una cizalla (que no toca $A_0$), $p = u$.
 
@@ -128,9 +130,18 @@ orden 144 y 2880.
   Esto prueba de punta a punta el Lema A tal como está programado.
 - **$d = 3$ por otros tres caminos**: `slices.cpp`, `slices_check.cpp` y `sat_v3.py`
   (ver `v3-cota.md`), que no usan ni las coordenadas ni la normalización de acá.
-- **$d = 4$** no tiene un segundo camino independiente: descansa en `tricaps.cpp` y en
-  que el argumento de normalización esté bien. Un intento parcial con Kissat (el cap $A_0$
-  fijo, una sola dirección $u$) no terminó en 15 minutos y lo cortamos.
+- **$d = 4$, segundo programa.** La revisión externa (Claude, issue 11) escribió un
+  buscador propio en C++, sin código de este repo: enumera los caps máximos por su
+  cuenta (los que contienen el marco afín $0, e_1, \dots, e_d$, más la clausura de
+  órbita), arma el grupo con $3g = u$ y pela cada terna desde la definición, sin la
+  regla de sumas del Lema A. Obtuvo los mismos números: 682 344 caps, 198 disjuntos de
+  $-K$, 2 668 723 200 ternas y 0 reducibles; para $d = 3$, 36 504 ternas y 0
+  reducibles. Ese programa no está en este repo.
+- **Alcance de esa comprobación.** Confirma el cómputo, no la normalización: los dos
+  programas recorren las ternas normalizadas ($A_0 = K$, $p = u \in A_2$). La
+  normalización es un argumento, que la revisión rehízo a mano.
+- **SAT: sin resultado.** Un intento parcial con Kissat (el cap $A_0$ fijo, una sola
+  dirección $u$) no terminó en 15 minutos y lo cortamos.
 
 ## Lo que no salió
 
@@ -140,7 +151,9 @@ orden 144 y 2880.
   tamaños $(20, 20, 19)$ (un solo $u$ de los 80, 634 millones de ternas, con $A_2$
   dentro de un cap máximo) no encontró ninguna y la cortamos. Si fuera
   $M(G_4) \le 58$ la cota de $v_4$ bajaría un poco más.
-- $d = 5$ y $d = 6$ ($M_5 = 45$, $M_6 = 112$, también únicos según la literatura) darían
-  $v_5 \le 10737/59049$ y $v_6 \le 81031/531441$ si la hipótesis vale, pero hay
+- $d = 5$ y $d = 6$ ($M_5 = 45$, $M_6 = 112$) darían
+  $v_5 \le 10737/59049$ y $v_6 \le 81031/531441$ si los caps máximos fueran únicos salvo afinidad y ninguna terna fuera reducible.
+  Ninguna de las dos cosas está verificada acá: la unicidad no la comprobamos ni leímos
+  una referencia que la pruebe, y hay
   muchísimos más caps máximos y este programa los guarda todos en memoria. No lo
   intentamos.
