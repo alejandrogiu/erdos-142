@@ -30,6 +30,10 @@ $0.554993\,m$ (Elsholtz–Roth, Teorema 1.1(b)), que vale para todo $m$.
 | 9 | `Z9x2_30.json` | $\sqrt{30} \approx 5.4772$ | 5 | 4.995 |
 | 11 | `Z11x2_42.json` | $\sqrt{42} \approx 6.4807$ | 6 | 6.105 |
 | 13 | `Z13x2_58.json` | $\sqrt{58} \approx 7.6158$ | 7 | 7.215 |
+| 10 | `Z10x2_40.json` | $\sqrt{40} \approx 6.3246$ | 6 | 5.550 |
+| 12 | `Z12x2_53.json` | $\sqrt{53} \approx 7.2801$ | 7 | 6.660 |
+| 16 | `Z16x2_82.json` | $\sqrt{82} \approx 9.0554$ | 9 | 8.880 |
+| 17 | `Z17x2_94.json` | $\sqrt{94} \approx 9.6954$ | 9 | 9.435 |
 | 5 | `Z5x3_36.json` | $36^{1/3} \approx 3.3019$ | 3 | 2.775 |
 
 Para $m = 7$ el valor $\sqrt{19}$ es lo mejor que puede dar la dimensión 2, porque
@@ -42,13 +46,17 @@ $M(7,2) = 19$ es exacto ([conjuntos-reducibles.md](conjuntos-reducibles.md)).
   dimensión 3 y, con un refinamiento, $r_3(\mathbb F_5^n) \ge 3.3074^n$. Nuestro
   certificado de 36 puntos es un redescubrimiento y queda por debajo de eso. La cota
   publicada anterior es $35^{1/3} \approx 3.271$ (citada en arXiv:2401.12802).
-- **$m = 7, 8, 9, 11, 13$: no sabemos si son nuevos.** Superan a la cota clásica y a la
+- **$m = 7$ a $13$, $16$ y $17$: no sabemos si son nuevos.** Superan a la cota clásica y a la
   general, pero para módulos chicos suele haber construcciones específicas y **no
   hicimos una búsqueda bibliográfica que alcance para afirmar que no hay una mejor**.
   Los tres trabajos citados arriba solo dan cotas específicas para $m = 3$, $4$, $5$ y
   $15$. Hay que tratarlo como "mejor que las cotas generales que conocemos", nada más.
-- En dimensión 3, para $m = 7$ la búsqueda dio 77 puntos, y $77^{1/3} \approx 4.254 <
+- En dimensión 3, para $m = 7$ la búsqueda dio 79 puntos, y $79^{1/3} \approx 4.291 <
   \sqrt{19}$: no mejora.
+- **$m = 15$ no mejora lo conocido.** La búsqueda dio 75 puntos en dimensión 2,
+  $\sqrt{75} \approx 8.660$, por debajo del $8.785^n$ que mencionan Elsholtz–Roth.
+- En todos los casos la ganancia sobre la cota clásica se achica al crecer $m$, y la
+  densidad de los conjuntos encontrados baja de $0.39$ ($m = 7$) a $0.33$ ($m = 17$).
 
 ## Cómo se encontraron
 

@@ -63,7 +63,7 @@ así se va a titular.
 | `docs/conjuntos-reducibles.md` | $M(7,2) = 19$ y $v_2 \le 19/49$, con método, certificados y límites | nuevo hasta donde vimos; sin revisión externa |
 | `docs/v3-cota.md` | $M(\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9) = 26$ y $v_3 \le 25/81$, con el argumento y los cómputos | nuevo hasta donde vimos; sin revisión externa |
 | `docs/v4-cota.md` | $M((\mathbb Z/3)^3 \times \mathbb Z/9) \le 59$ y $v_4 \le 1559/6561$; otra prueba de la cota de $v_3$ | nuevo hasta donde vimos; sin revisión externa |
-| `docs/progresiones-en-Zm.md` | cotas inferiores de $r_3((\mathbb Z/m\mathbb Z)^n)$ que dan los certificados, para $m = 7, 8, 9, 11, 13$ | consecuencia directa de un principio publicado; no sabemos si son nuevas |
+| `docs/progresiones-en-Zm.md` | cotas inferiores de $r_3((\mathbb Z/m\mathbb Z)^n)$ que dan los certificados, para $m$ entre 7 y 17 | consecuencia directa de un principio publicado; no sabemos si son nuevas |
 | `reducible/` | `bfs.cpp` (búsqueda exacta), `verify.py` (chequeo independiente de certificados), `cnf.py` y `ordgen.py` (misma pregunta como SAT), `slices.cpp` y `slices_check.cpp` (búsqueda en $\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9$) | código |
 | `data/reducible/` | certificados (órdenes de remoción) y salidas de las corridas | datos |
 
