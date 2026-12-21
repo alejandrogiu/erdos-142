@@ -23,10 +23,18 @@ check-v3: reducible/slices reducible/slices_check
 	./reducible/slices 27 4 | diff - $(LOGS)/slices_K27.log && echo "OK slices 27: matches $(LOGS)/slices_K27.log"
 	./reducible/slices_check 1 control-only
 
-reducible/slices reducible/slices_check: %: %.cpp
+# M(9,2) <= 30.  K = 32..36 take about 5 minutes on 8 cores; K = 31, the run that gives
+# the bound, takes about 35 minutes more (make check-m9 FULL=1).
+check-m9: reducible/cosets9
+	@for k in 36 35 34 33 32 $(if $(FULL),31); do \
+	  ./reducible/cosets9 $$k | diff - $(LOGS)/cosets9_K$$k.log \
+	    && echo "OK cosets9 $$k: matches $(LOGS)/cosets9_K$$k.log" || exit 1; \
+	done
+
+reducible/slices reducible/slices_check reducible/cosets9: %: %.cpp
 	$(CXX) -O2 $(OPENMP) -o $@ $<
 
 reducible/bfs: reducible/bfs.cpp
 	$(CXX) -O2 -o $@ $<
 
-.PHONY: check check-m7 check-v3
+.PHONY: check check-m7 check-v3 check-m9

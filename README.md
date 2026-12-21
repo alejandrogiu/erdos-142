@@ -61,6 +61,7 @@ así se va a titular.
 | `scripts/check_oeis.py` | recalcula $r_k(N)$ exacto para $N \le 40$, $k = 3,\dots,6$ y compara con OEIS | reproducción |
 | `docs/estado-del-arte.md` | cotas conocidas con fuentes | conocido |
 | `docs/conjuntos-reducibles.md` | $M(7,2) = 19$ y $v_2 \le 19/49$, con método, certificados y límites | nuevo hasta donde vimos; sin revisión externa |
+| `docs/m9-cota.md` | $M(9,2) = 30$ y $v_2 \le 10/27$ | nuevo hasta donde vimos; un solo programa, sin revisión externa |
 | `docs/v3-cota.md` | $M(\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9) = 26$ y $v_3 \le 25/81$, con el argumento y los cómputos | nuevo hasta donde vimos; sin revisión externa |
 | `reducible/` | `bfs.cpp` (búsqueda exacta), `verify.py` (chequeo independiente de certificados), `cnf.py` y `ordgen.py` (misma pregunta como SAT), `slices.cpp` y `slices_check.cpp` (búsqueda en $\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9$) | código |
 | `data/reducible/` | certificados (órdenes de remoción) y salidas de las corridas | datos |
@@ -72,7 +73,7 @@ así se va a titular.
 | $r_k(N)$, $N \le 40$, $k = 3..6$ | OEIS A003002–A003005 | coinciden los 160 | reproducción |
 | $M(5,2)$ (Elsholtz–Roth) | 10 | 10 | reproducción |
 | $M(7,2)$ | no publicado, hasta donde vimos | 19 | nuevo, sin revisión externa |
-| cota superior de $v_2$ (Elsholtz–Roth, problema abierto 4) | $2/5$ | $19/49 \approx 0.3878$ | nuevo, sin revisión externa |
+| cota superior de $v_2$ (Elsholtz–Roth, problema abierto 4) | $2/5$ | $10/27 \approx 0.3704$ (antes $19/49$) | nuevo; un solo programa, sin revisión externa |
 | $M(\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9)$ | no publicado, hasta donde vimos | 26 | nuevo, sin revisión externa |
 | cota superior de $v_3$ | $1/3$ | $25/81 \approx 0.3086$ | nuevo, sin revisión externa |
 
@@ -94,7 +95,10 @@ chicos publicados ($M(5,2) = 10$ con sus 88000 conjuntos, $M(3,3) = 9$).
 `make check-m7` (entre 2 y 8 minutos por caso según las opciones del compilador, hasta 1.7 GB cada uno) repite las tres
 corridas que prueban $M(7,2) \le 19$ y compara su salida con la guardada. `make check-v3` repite
 la búsqueda que prueba $M(\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9) \le 26$.
-Usa OpenMP si el compilador acepta `-fopenmp`; si no (Apple clang sin libomp), compila
+`make check-m9` repite las búsquedas de `docs/m9-cota.md` con $K = 32, \dots, 36$ (unos 5
+minutos en 8 núcleos); `make check-m9 FULL=1` agrega la de $K = 31$, que es la que prueba
+$M(9,2) \le 30$ (unos 35 minutos más).
+Usan OpenMP si el compilador acepta `-fopenmp`; si no (Apple clang sin libomp), compila
 igual y corre en un solo hilo.
 
 Para OEIS, `make check` recalcula $r_k(N)$ para $N = 1,\dots,40$ y $k = 3,4,5,6$ (160 valores,
