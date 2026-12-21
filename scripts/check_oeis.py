@@ -33,7 +33,8 @@ def r(k, N):
     model.Maximize(sum(b))
     s = cp_model.CpSolver()
     s.parameters.num_workers = 4
-    assert s.Solve(model) == cp_model.OPTIMAL
+    if s.Solve(model) != cp_model.OPTIMAL:
+        raise RuntimeError(f"r_{k}({N}) not solved to optimality")
     return int(round(s.ObjectiveValue()))
 
 def main():
