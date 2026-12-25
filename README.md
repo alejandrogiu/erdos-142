@@ -64,6 +64,7 @@ así se va a titular.
 | `docs/m9-cota.md` | $M(9,2) = 30$ y $v_2 \le 10/27$ | **ya publicado** (ver "Prioridad"); cómputo reproducido por la revisión externa (IA), sin revisión humana |
 | `docs/v3-cota.md` | $M(\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9) = 26$ y $v_3 \le 25/81$, con el argumento y los cómputos | **ya publicado** (ver "Prioridad"); cómputo reproducido por la revisión externa (IA), sin revisión humana |
 | `docs/v4-cota.md` | $M((\mathbb Z/3)^3 \times \mathbb Z/9) \le 59$ y $v_4 \le 1559/6561$; otra prueba de la cota de $v_3$ | no encontramos una cota anterior; cómputo reproducido por la revisión externa (IA), sin revisión humana |
+| `docs/g4-cota.md` | $M((\mathbb Z/3)^3 \times \mathbb Z/9) \le 58$ y $v_4 \le 1540/6561$ | no encontramos una cota anterior; un solo programa, sin revisión externa todavía |
 | `docs/progresiones-en-Zm.md` | cotas inferiores de $r_3((\mathbb Z/m\mathbb Z)^n)$ que dan los certificados, para $m$ entre 7 y 17 | consecuencia directa de un principio publicado; no sabemos si son nuevas |
 | `reducible/` | `bfs.cpp` (búsqueda exacta), `verify.py` (chequeo independiente de certificados), `cnf.py` y `ordgen.py` (misma pregunta como SAT), `slices.cpp` y `slices_check.cpp` (búsqueda en $\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9$) | código |
 | `data/reducible/` | certificados (órdenes de remoción) y salidas de las corridas | datos |
@@ -79,7 +80,7 @@ así se va a titular.
 | $M(9,2)$ | 30 [Çır2026] | 30 | coincide con lo publicado; cómputo reproducido por la revisión externa (IA), sin revisión humana |
 | $M(\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9)$ | 26 [Çır2026], [Don2026] | 26 | coincide con lo publicado; cómputo reproducido por la revisión externa (IA), sin revisión humana |
 | cota superior de $v_3$ | $74/243 \approx 0.3045$ [Don2026] | $25/81 \approx 0.3086$ | **peor que lo publicado**; cómputo reproducido por la revisión externa (IA), sin revisión humana |
-| cota superior de $v_4$ | $20/81 \approx 0.2469$ | $1559/6561 \approx 0.2376$ | no encontramos una cota anterior; cómputo reproducido por la revisión externa (IA), sin revisión humana |
+| cota superior de $v_4$ | $20/81 \approx 0.2469$ | $1540/6561 \approx 0.2347$ | no encontramos una cota anterior. $1559/6561 \approx 0.2376$: cómputo reproducido por la revisión externa (IA). $1540/6561$: un solo programa, sin revisión externa todavía. Sin revisión humana |
 
 $v_2$ es el mayor área de un conjunto reducible del toro bidimensional; su mejor cota
 inferior publicada es $0.2943$. Es una cantidad sobre los límites del método de
@@ -107,7 +108,8 @@ archivos, así que no revisamos ni las pruebas ni los certificados. Lo que hay a
 esos valores es una reproducción independiente, hecha sin conocerlos.
 
 Lo que sigue sin cota anterior que hayamos encontrado es dimensión 4:
-$M((\mathbb Z/3)^3 \times \mathbb Z/9) \le 59$ y $v_4 \le 1559/6561$. La revisión del
+$M((\mathbb Z/3)^3 \times \mathbb Z/9) \le 59$ y $v_4 \le 1559/6561$ (y su mejora
+posterior a 58 y $1540/6561$, que la revisión del sitio no vio). La revisión del
 sitio tampoco encontró una (DataCite y arXiv:2611.40206v1 al 22 de diciembre), pero no
 volvió a correr el cómputo.
 
@@ -126,6 +128,7 @@ chicos publicados ($M(5,2) = 10$ con sus 88000 conjuntos, $M(3,3) = 9$).
 corridas que prueban $M(7,2) \le 19$ y compara su salida con la guardada. `make check-v3` repite
 la búsqueda que prueba $M(\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9) \le 26$. `make check-v4`
 repite la de $M((\mathbb Z/3)^3 \times \mathbb Z/9) \le 59$ (unos 20 minutos).
+`make check-g4` repite la de $M((\mathbb Z/3)^3 \times \mathbb Z/9) \le 58$ (unos 70 minutos).
 `make check-m9` repite las búsquedas de `docs/m9-cota.md` con $K = 32, \dots, 36$ (unos 5
 minutos en 8 núcleos); `make check-m9 FULL=1` agrega la de $K = 31$, que es la que prueba
 $M(9,2) \le 30$ (unos 35 minutos más).

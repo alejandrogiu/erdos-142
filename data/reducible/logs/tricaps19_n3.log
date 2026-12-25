@@ -1,0 +1,13 @@
+9-caps in the AGL(3,3)-orbit of the input: 2106
+orbits of the linear parts of Stab(K) on the 26 nonzero vectors (18955 Schreier generators): 2, sizes 24 2; representatives 1 11
+9-caps containing 0, e1, e2: exhaustive search 63, of which in the list 63; list members containing them 63
+8-caps inside a 9-cap: 18954; in no 9-cap: 44226
+8-caps containing 0, e1, e2: exhaustive search 1260, of which in the list 1260; list members containing them 1260
+9-caps: 2106, disjoint from -K: 2; 8-caps: 63180, disjoint from -K: 549
+u = 1, case I: triples 37440, reducible 84
+u = 1, case II: triples 385398, reducible 141
+u = 1, case III: triples 385398, reducible 141
+u = 11, case I: triples 37440, reducible 432
+u = 11, case II: triples 385398, reducible 1116
+u = 11, case III: triples 385398, reducible 1116
+triples tested: 74880 + 770796 + 770796 = 1616472, reducible: 3030
