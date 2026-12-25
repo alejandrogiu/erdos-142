@@ -4,6 +4,9 @@ Igual que en [conjuntos-reducibles.md](conjuntos-reducibles.md) y
 [v3-cota.md](v3-cota.md): esto es sobre los **límites del método de construcción** de
 Elsholtz–Roth ([arXiv:2611.40206](https://arxiv.org/abs/2611.40206)), no sobre $r_3(N)$.
 
+**Continuación:** [g4-cota.md](g4-cota.md) mejora las dos cotas de esta nota a
+$M(G_4) \le 58$ y $v_4 \le 1540/6561$ (sin revisión externa todavía).
+
 ## Lo conocido
 
 Elsholtz–Roth, Corolario 7.6 y Tabla 3: $0.0918 \le v_4 \le 20/81 \approx 0.24691$. La
