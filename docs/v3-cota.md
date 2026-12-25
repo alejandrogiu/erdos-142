@@ -11,9 +11,14 @@ $[0,1)^3$. Elsholtz–Roth, Corolario 7.6 y Tabla 3: $0.1658 \le v_3 \le 9/27 = 
 cota superior sale de $M(3,3) = 9$ (el cap máximo de $AG(3,3)$) y de su Proposición
 7.5(b), $v_d \le M(m,d)/m^d$.
 
-## Lo nuevo
+## Lo que calculamos
 
-No lo encontramos en el paper ni en los repos consultados; no hubo búsqueda
+> **Corrección (25 de diciembre de 2026).** Esto ya estaba publicado cuando lo hicimos:
+> ver "Prioridad" en el [README](../README.md) ([Çır2026], 12 de diciembre; y [Don2026] da
+> $v_3 \le 74/243$, mejor que $25/81$). Lo de
+> abajo queda como reproducción independiente.
+
+Cuando escribimos esto no lo encontramos en el paper ni en los repos consultados; no hubo búsqueda
 bibliográfica exhaustiva.
 
 **Afirmación.** Sea $G = \mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9$.

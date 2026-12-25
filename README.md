@@ -60,10 +60,10 @@ así se va a titular.
 | `data/oeis/` | b-files y entradas de OEIS A003002–A003005 ($k=3,\dots,6$), bajados el 2026-12-21 | conocido |
 | `scripts/check_oeis.py` | recalcula $r_k(N)$ exacto para $N \le 40$, $k = 3,\dots,6$ y compara con OEIS | reproducción |
 | `docs/estado-del-arte.md` | cotas conocidas con fuentes | conocido |
-| `docs/conjuntos-reducibles.md` | $M(7,2) = 19$ y $v_2 \le 19/49$, con método, certificados y límites | nuevo hasta donde vimos; cómputo reproducido por la revisión externa (IA), sin revisión humana |
-| `docs/m9-cota.md` | $M(9,2) = 30$ y $v_2 \le 10/27$ | nuevo hasta donde vimos; cómputo reproducido por la revisión externa (IA), sin revisión humana |
-| `docs/v3-cota.md` | $M(\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9) = 26$ y $v_3 \le 25/81$, con el argumento y los cómputos | nuevo hasta donde vimos; cómputo reproducido por la revisión externa (IA), sin revisión humana |
-| `docs/v4-cota.md` | $M((\mathbb Z/3)^3 \times \mathbb Z/9) \le 59$ y $v_4 \le 1559/6561$; otra prueba de la cota de $v_3$ | nuevo hasta donde vimos; cómputo reproducido por la revisión externa (IA), sin revisión humana |
+| `docs/conjuntos-reducibles.md` | $M(7,2) = 19$ y $v_2 \le 19/49$, con método, certificados y límites | **ya publicado** (ver "Prioridad"); cómputo reproducido por la revisión externa (IA), sin revisión humana |
+| `docs/m9-cota.md` | $M(9,2) = 30$ y $v_2 \le 10/27$ | **ya publicado** (ver "Prioridad"); cómputo reproducido por la revisión externa (IA), sin revisión humana |
+| `docs/v3-cota.md` | $M(\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9) = 26$ y $v_3 \le 25/81$, con el argumento y los cómputos | **ya publicado** (ver "Prioridad"); cómputo reproducido por la revisión externa (IA), sin revisión humana |
+| `docs/v4-cota.md` | $M((\mathbb Z/3)^3 \times \mathbb Z/9) \le 59$ y $v_4 \le 1559/6561$; otra prueba de la cota de $v_3$ | no encontramos una cota anterior; cómputo reproducido por la revisión externa (IA), sin revisión humana |
 | `docs/progresiones-en-Zm.md` | cotas inferiores de $r_3((\mathbb Z/m\mathbb Z)^n)$ que dan los certificados, para $m$ entre 7 y 17 | consecuencia directa de un principio publicado; no sabemos si son nuevas |
 | `reducible/` | `bfs.cpp` (búsqueda exacta), `verify.py` (chequeo independiente de certificados), `cnf.py` y `ordgen.py` (misma pregunta como SAT), `slices.cpp` y `slices_check.cpp` (búsqueda en $\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9$) | código |
 | `data/reducible/` | certificados (órdenes de remoción) y salidas de las corridas | datos |
@@ -74,15 +74,42 @@ así se va a titular.
 | --- | --- | --- | --- |
 | $r_k(N)$, $N \le 40$, $k = 3..6$ | OEIS A003002–A003005 | coinciden los 160 | reproducción |
 | $M(5,2)$ (Elsholtz–Roth) | 10 | 10 | reproducción |
-| $M(7,2)$ | no publicado, hasta donde vimos | 19 | nuevo; cómputo reproducido por la revisión externa (IA), sin revisión humana |
-| cota superior de $v_2$ (Elsholtz–Roth, problema abierto 4) | $2/5$ | $10/27 \approx 0.3704$ (antes $19/49$) | nuevo; cómputo reproducido por la revisión externa (IA), sin revisión humana |
-| $M(\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9)$ | no publicado, hasta donde vimos | 26 | nuevo; cómputo reproducido por la revisión externa (IA), sin revisión humana |
-| cota superior de $v_3$ | $1/3$ | $25/81 \approx 0.3086$ | nuevo; cómputo reproducido por la revisión externa (IA), sin revisión humana |
-| cota superior de $v_4$ | $20/81 \approx 0.2469$ | $1559/6561 \approx 0.2376$ | nuevo; cómputo reproducido por la revisión externa (IA), sin revisión humana |
+| $M(7,2)$ | 19 [Çır2026] | 19 | coincide con lo publicado; cómputo reproducido por la revisión externa (IA), sin revisión humana |
+| cota superior de $v_2$ (Elsholtz–Roth, problema abierto 4) | $9/25 = 0.36$ [Çır2026] | $10/27 \approx 0.3704$ | **peor que lo publicado**; cómputo reproducido por la revisión externa (IA), sin revisión humana |
+| $M(9,2)$ | 30 [Çır2026] | 30 | coincide con lo publicado; cómputo reproducido por la revisión externa (IA), sin revisión humana |
+| $M(\mathbb Z/3 \times \mathbb Z/3 \times \mathbb Z/9)$ | 26 [Çır2026], [Don2026] | 26 | coincide con lo publicado; cómputo reproducido por la revisión externa (IA), sin revisión humana |
+| cota superior de $v_3$ | $74/243 \approx 0.3045$ [Don2026] | $25/81 \approx 0.3086$ | **peor que lo publicado**; cómputo reproducido por la revisión externa (IA), sin revisión humana |
+| cota superior de $v_4$ | $20/81 \approx 0.2469$ | $1559/6561 \approx 0.2376$ | no encontramos una cota anterior; cómputo reproducido por la revisión externa (IA), sin revisión humana |
 
 $v_2$ es el mayor área de un conjunto reducible del toro bidimensional; su mejor cota
 inferior publicada es $0.2943$. Es una cantidad sobre los límites del método de
 construcción de Elsholtz–Roth. **No dice nada nuevo sobre $r_3(N)$.**
+
+### Prioridad
+
+Los valores de dimensión 2 y 3 de este repo **no son nuevos**. Nos lo señaló la revisión
+de erdosproblemaday.com (entregas `g2qvty` y `njfqra`, 22 de diciembre de 2026):
+
+- **[Çır2026]** F. E. Çıracıoğlu, *Upper bounds for non-midpoint reducible sets in small
+  abelian groups*, Zenodo, [10.5281/zenodo.25118662](https://doi.org/10.5281/zenodo.25118662),
+  12 de diciembre de 2026. Su resumen da $M((\mathbb Z/7)^2) = 19$,
+  $M((\mathbb Z/9)^2) = 30$, $M(C_3^2 \times C_9) = 26$, $M(C_3 \times C_5^2) = 29$,
+  $77 \le M((\mathbb Z/15)^2) \le 81$, y de ahí $v_2 \le 9/25$ y $v_3 \le 25/81$, con
+  certificados LRAT.
+- **[Don2026]** A. S. Donahue, Zenodo,
+  [10.5281/zenodo.25240675](https://doi.org/10.5281/zenodo.25240675), 15 de diciembre de
+  2026. Su resumen da $M((\mathbb Z/9)^3) \le 222$ y $v_3 \le 74/243$, con
+  $M(C_3^2 \times C_9) \le 26$ probado en Lean.
+
+Los dos son anteriores al primer commit de este repo (21 de diciembre). De ambos leímos
+solo el resumen del registro (metadatos de DataCite): Zenodo no nos dejó bajar los
+archivos, así que no revisamos ni las pruebas ni los certificados. Lo que hay acá para
+esos valores es una reproducción independiente, hecha sin conocerlos.
+
+Lo que sigue sin cota anterior que hayamos encontrado es dimensión 4:
+$M((\mathbb Z/3)^3 \times \mathbb Z/9) \le 59$ y $v_4 \le 1559/6561$. La revisión del
+sitio tampoco encontró una (DataCite y arXiv:2611.40206v1 al 22 de diciembre), pero no
+volvió a correr el cómputo.
 
 ## Reproducir
 

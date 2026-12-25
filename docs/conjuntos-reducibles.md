@@ -38,11 +38,16 @@ Con `reducible/bfs.cpp` (método abajo):
 | conjuntos reducibles de 10 puntos en $(\mathbb Z/5)^2$ | 88000 | 88000 |
 | $M(\mathbb Z/35)$, por la cota de reflexión y el intervalo | 18 | 18, y también 18 para $\mathbb Z/5 \times \mathbb Z/7$, que es el mismo grupo |
 
-## Lo nuevo
+## Lo que calculamos
 
-No encontramos estos valores en el paper ni en los repos que consultamos
+> **Corrección (25 de diciembre de 2026).** Esto ya estaba publicado cuando lo hicimos:
+> ver "Prioridad" en el [README](../README.md) ([Çır2026], 12 de diciembre; además da
+> $v_2 \le 9/25$, mejor que cualquier cota de esta nota). Lo de
+> abajo queda como reproducción independiente.
+
+Cuando escribimos esto no encontramos estos valores en el paper ni en los repos que consultamos
 (`teorth/optimizationproblems`, `ZachL111/erdos-142`). No hicimos una búsqueda
-bibliográfica exhaustiva, así que "nuevo" quiere decir "no publicado hasta donde vimos".
+bibliográfica exhaustiva, y resultó que sí estaban publicados.
 
 **Afirmación.** $M(7,2) = 19$. Por la Proposición 7.5(b) de Elsholtz–Roth, entonces
 

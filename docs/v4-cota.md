@@ -11,7 +11,10 @@ cota superior sale de $M(3,4) = 20$, el cap máximo de $AG(4,3)$ (Pellegrino 197
 
 ## Lo nuevo
 
-No lo encontramos publicado; no hubo búsqueda bibliográfica exhaustiva. La revisión
+No encontramos una cota anterior en dimensión 4, y la revisión de erdosproblemaday.com
+tampoco (22 de diciembre de 2026); no hubo búsqueda bibliográfica exhaustiva. La cota
+de $v_3$ que este programa vuelve a dar sí estaba publicada (ver "Prioridad" en el
+[README](../README.md)). La revisión
 externa (una IA, no un matemático) reprodujo el cómputo con un programa propio; ver
 "Comprobaciones".
 
