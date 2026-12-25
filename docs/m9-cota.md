@@ -19,8 +19,10 @@ publicada es $0.2943$.
   comprobado por `verify.py`.
 - **$\le 30$**: búsqueda exhaustiva con `reducible/cosets9.cpp`, descrita abajo.
 
-"Nuevo" quiere decir que no lo vimos publicado; no hubo búsqueda bibliográfica
-exhaustiva.
+> **Corrección (25 de diciembre de 2026).** Esto ya estaba publicado cuando lo hicimos:
+> ver "Prioridad" en el [README](../README.md) ([Çır2026], 12 de diciembre; da $M(9,2) = 30$ y
+> además $v_2 \le 9/25$, mejor que $10/27$). Lo de
+> abajo queda como reproducción independiente.
 
 ## Por qué ahora sale
 
